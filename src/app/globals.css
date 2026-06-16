@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --background: #040814;
+  --foreground: #f8fafc;
+  --card-bg: rgba(8, 14, 36, 0.65);
+  --card-border: rgba(30, 41, 59, 0.5);
+  --glow-teal: rgba(20, 184, 166, 0.15);
+  --glow-indigo: rgba(99, 102, 241, 0.15);
+}
+
+@theme {
+  --color-brand-bg: #040814;
+  --color-brand-navy: #060c22;
+  --color-brand-panel: rgba(8, 14, 36, 0.65);
+  --color-brand-border: rgba(51, 65, 85, 0.35);
+  
+  --color-brand-teal: #0ea5e9;
+  --color-brand-indigo: #6366f1;
+  --color-brand-emerald: #10b981;
+  --color-brand-cyan: #06b6d4;
+  
+  --animate-pulse-glow: pulse-glow 3s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-wave: wave-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(20, 184, 166, 0.25);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes wave-pulse {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+/* Glassmorphism panel styling */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Premium Command Center Background Grid */
+.grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glow-overlay-teal {
+  background: radial-gradient(circle at 50% 50%, var(--glow-teal) 0%, transparent 60%);
+}
+
+.glow-overlay-indigo {
+  background: radial-gradient(circle at 50% 50%, var(--glow-indigo) 0%, transparent 65%);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040814;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Hide mapbox default details for clean look */
+.mapboxgl-ctrl-bottom-left,
+.mapboxgl-ctrl-bottom-right {
+  display: none !important;
+}
+
+/* Text Ambient Glow */
+.glow-text {
+  text-shadow: 0 0 10px rgba(20, 184, 166, 0.4);
+}
+.glow-text-indigo {
+  text-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+}
